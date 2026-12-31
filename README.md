@@ -1,2 +1,3 @@
-# tanyastudio-prism-preview
-Temporary design preview for TanyaStudio. Demo only; no live booking or chat.
+# TanyaStudio — Prism design preview
+
+Temporary public design demonstration, not the official salon website. Booking, chat and analytics are disabled.
