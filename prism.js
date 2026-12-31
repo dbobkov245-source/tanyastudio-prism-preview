@@ -61,6 +61,41 @@
     });
     group.addEventListener('toggle',requestScroll);
   }
+  // Only unrevealed rows are observed. Closed details enter naturally when expanded.
+  function revealPrices(){
+    if(reduced.matches || typeof IntersectionObserver!=='function')return;
+    const section=$('#prices');
+    const observer=new IntersectionObserver(entries=>{
+      const incoming=entries.filter(entry=>entry.isIntersecting && entry.boundingClientRect.height>0)
+        .sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+      incoming.forEach(({target:row},i)=>{
+        if(!row.classList.contains('price-wait'))return;
+        observer.unobserve(row);
+        row.style.setProperty('--row-delay',Math.min(i,4)*65+'ms');
+        row.classList.replace('price-wait','price-enter');
+      });
+    });
+    for(const row of all('.price-list li',section)){
+      observer.observe(row);
+      row.classList.add('price-wait');
+    }
+    function finish(row){
+      if(!row)return;
+      observer.unobserve(row);
+      row.classList.remove('price-enter','price-wait');
+      row.style.removeProperty('--row-delay');
+    }
+    section.addEventListener('focusin',event=>finish(event.target.closest('.price-list li')));
+    section.addEventListener('animationend',event=>{
+      if(event.animationName==='price-arrival')finish(event.target.closest('li'));
+    });
+    reduced.addEventListener('change',()=>{
+      observer.disconnect();
+      all('.price-wait,.price-enter',section).forEach(finish);
+    },{once:true});
+  }
+  revealPrices();
+
   function total(){
     const item=rows[person][choice.selectedIndex];
     quote.textContent=[item.price,item.time].filter(Boolean).join(' · ');
