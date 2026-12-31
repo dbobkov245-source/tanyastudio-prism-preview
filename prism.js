@@ -71,10 +71,11 @@
       incoming.forEach(({target:row},i)=>{
         if(!row.classList.contains('price-wait'))return;
         observer.unobserve(row);
-        row.style.setProperty('--row-delay',Math.min(i,4)*65+'ms');
+        const position=Array.from(row.parentElement.children).indexOf(row);
+        row.style.setProperty('--row-delay',Math.min(Math.max(i,position),5)*85+'ms');
         row.classList.replace('price-wait','price-enter');
       });
-    });
+    },{threshold:.15,rootMargin:'0px 0px -'+Math.max(80,Math.round(window.innerHeight*.13))+'px 0px'});
     for(const row of all('.price-list li',section)){
       observer.observe(row);
       row.classList.add('price-wait');

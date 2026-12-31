@@ -187,14 +187,14 @@ button:active,.pill:active{transform:scale(.97)}
 .duo p:not(.job){margin:22px 0;font-size:clamp(16px,1.16vw,21px);line-height:1.65;max-width:35em;color:#f9d7c2}
 .duo .line-link{border-bottom:1px solid #ffffff5c}
 
-/* Keep the grid and its borders in place while the text comes into view. */
+/* Reveal the entire price row, including the divider, when it enters the reading area. */
 @media screen and (prefers-reduced-motion:no-preference){
-  .price-list .price-wait:not(:focus-within)>*{opacity:0}
-  .price-list .price-enter:not(:focus-within)>*{
-    animation:price-arrival 460ms cubic-bezier(.2,.66,.24,1) var(--row-delay,0ms) backwards;
+  .price-list .price-wait:not(:focus-within){opacity:0}
+  .price-list .price-enter:not(:focus-within){
+    animation:price-arrival 680ms cubic-bezier(.2,.66,.24,1) var(--row-delay,0ms) backwards;
   }
   @keyframes price-arrival{
-    from{opacity:0;transform:translateY(11px)}
+    from{opacity:0;transform:translateY(26px)}
     to{opacity:1;transform:translateY(0)}
   }
 }
