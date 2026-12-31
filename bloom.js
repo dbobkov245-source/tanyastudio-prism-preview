@@ -78,7 +78,7 @@
       light+=mix(pigment,vec3(.94,.89,1.),.47)*.54*bell(y+.57,.28);
       light+=vec3(1.,.98,.96)*1.9*bell(y-.45,.087)*(1.-smoothstep(-.2,.72,x));
       light+=vec3(1.,1.,1.)*3.4*bell(y-.296,.013)*(1.-smoothstep(.21,.7,x));
-      light+=vec3(.8,.99,1.)*1.5*bell(x+.59,.081)*smoothstep(-.96,.29,y);
+      light+=vec3(1.,.93,.84)*1.5*bell(x+.59,.081)*smoothstep(-.96,.29,y);
       light+=fire*2.8*bell(x-.72,.16)*(.27+.73*smoothstep(.12,.89,r.z));
       light+=vec3(1.9,1.8,2.1)*bell(x-.47,.023)*(1.-smoothstep(-.83,-.13,y));
       light+=vec3(.9,.94,1.)*1.48*bell(y+.76,.052)*smoothstep(-.5,.95,x);
@@ -87,7 +87,7 @@
     }
     vec3 behind(vec2 coord) {
       vec4 back=texture(previous,coord);
-      return back.rgb+(1.-back.a)*vec3(.90,.955,1.);
+      return back.rgb+(1.-back.a)*vec3(1.,.93,.86);
     }
     void main(){
       float layer=tag.x, seed=tag.y;
@@ -114,7 +114,7 @@
         // Transmission bends into the rendered lower whorl. RGB samples separate near the rim.
         vec2 coord=gl_FragCoord.xy*px;
         vec2 d=n.xy*(.017+.055*edge);
-        vec3 through=vec3(.925,.959,1.);
+        vec3 through=vec3(1.,.946,.87);
         if(layer>.5) {
           through=behind(coord-d);
           through.r=behind(coord-d*1.14).r;
@@ -129,9 +129,9 @@
         float root=smoothstep(.02,.43,t);
         float fall=sat(.41 + n.y*.36 - n.x*.31 + point.y*.19 + .17*r.z);
         vec3 base=mix(shadow,pigment,.15+.83*fall);
-        base=mix(base, vec3(.96,.96,1.),sat(.59*outer+.27*fall+.15*bands-.14));
+        base=mix(base, vec3(1.,.92,.86),sat(.59*outer+.27*fall+.15*bands-.14));
         base=mix(base,shadow, .38*depth + .19*(1.-bands));
-        base+=.17*gleam*vec3(.4,.98,1.);
+        base+=.17*gleam*vec3(1.,.79,.68);
         base=mix(base,fire,pearl*(.13+.47*outer)*smoothstep(-.6,.76,r.x));
         float path=sat(.15+.59*outer-.23*edge+.08*bands);
         col=mix(base, through*(.66+.34*pigment), path*.68);
@@ -139,7 +139,7 @@
         col+=strands*(.021+.024*outer)+.072*nearEdge;
         // A thin nacreous film: interference shifts with the view, never with screen coordinates.
         vec3 film=.5+.5*cos(vec3(1.03,1.28,1.53)*(8.+9.*v+2.8*t+1.5*bands)+vec3(.4,1.,2.1));
-        col+=film*(.12+.21*edge)*(.16+.84*outer);
+        col+=film*(.09+.14*edge)*(.16+.84*outer);
         col+=fire*bell(v-.32,.1)*(.24+.38*bands)*outer;
         if(layer>4.) {
           col=mix(through, pigment,.15+.43*edge);
@@ -310,9 +310,9 @@
     return {resize,draw};
   }
   const palettes=[
-    [.41,.54,1., .045,.078,.48, 1.,.66,.48],
+    [1.,.62,.44, .52,.115,.115, 1.,.82,.48],
     [1.,.52,.59, .46,.06,.34, 1.,.82,.39],
-    [.30,.87,.84, .045,.20,.42, .95,.97,.49]
+    [1.,.81,.49, .47,.24,.11, 1.,.9,.67]
   ];
   window.PrismBloom={makeRenderer,palettes};
 })();

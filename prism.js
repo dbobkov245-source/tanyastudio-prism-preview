@@ -122,6 +122,7 @@
     const stride=narrow.matches ? .87 : .945;
     list.forEach((slide,i)=>{
       const d=offset(i,current), a=Math.abs(d);
+      if(narrow.matches&&a>1.9){slide.style.visibility="hidden";return;}
       const x=d*(stride-.065*Math.min(2,a))*(.79+.21*curve);
       const y=3.9*Math.pow(a,1.65)+(1-curve)*16*a;
       const rotation=d*(5.3+6*(1-curve));
@@ -133,6 +134,7 @@
   }
   function galleryTick(now){
     galleryFrame=0;
+    if(document.hidden||stage.getBoundingClientRect().bottom<0||stage.getBoundingClientRect().top>innerHeight)current=target;
     const dt=clamp(now-lastFrame,8,50);
     lastFrame=now;
     current+=(target-current)*(1-Math.exp(-dt/104));
@@ -235,9 +237,16 @@
   // One render loop, including palette transitions. It sleeps outside the visible opening.
   const canvas=$('#glass'),pause=$('#pause'),tones=all('[data-tone]');
   const lite=matchMedia('(pointer:coarse)').matches||innerWidth<800||navigator.connection?.saveData;
-  let renderer=null,failed=false,paused=false,visible=false,frame=0,prev=0;
+  let renderer=null,failed=false,paused=!!lite,visible=false,frame=0,prev=0;
   let t=0,turnX=0,turnY=0,wantX=0,wantY=0,palette=0,progress=0,needsPaint=true;
   const colors=window.PrismBloom?.palettes[0].slice()||[];
+  const poster=$('.poster');
+  function pauseLabel(){
+    pause.classList.toggle('still',paused);
+    pause.title=paused?'Включить 3D':'Остановить анимацию';
+    pause.setAttribute('aria-label',pause.title);
+  }
+  pauseLabel();
   function fallback(){
     failed=true;
     renderer=null;
@@ -247,8 +256,8 @@
   }
   function sizeCanvas(){
     if(!renderer)return;
-    const scale=Math.min(devicePixelRatio,lite?1.45:1.65);
-    renderer.resize(Math.min(lite?730:1550,art.offsetWidth*scale));
+    const scale=Math.min(devicePixelRatio,lite?1.18:1.45);
+    renderer.resize(Math.min(lite?460:1260,art.offsetWidth*scale));
     needsPaint=true;
   }
   function paint(now){
@@ -261,7 +270,7 @@
         sizeCanvas();
       }catch(error){console.warn('Статичный режим',error);fallback();return;}
     }
-    if(!needsPaint&&prev&&now-prev<(lite?31:15)){
+    if(!needsPaint&&prev&&now-prev<(lite?49:30)){
       frame=requestAnimationFrame(paint);return;
     }
     const dt=prev?clamp((now-prev)/1000,0,.08):.016;
@@ -288,7 +297,7 @@
     if(!visible||document.hidden||reduced.matches||failed||modal()){
       cancelAnimationFrame(frame);
       frame=0;prev=0;
-    }else if(!frame&&(!paused||needsPaint)){
+    }else if(!frame&&(!paused||(renderer&&needsPaint))){
       frame=requestAnimationFrame(paint);
     }
   }
@@ -298,6 +307,7 @@
   tones.forEach(button=>button.onclick=()=>{
     palette=Number(button.dataset.tone);
     hero.dataset.palette=String(palette);
+    poster.src='assets/bloom'+(palette||'')+'.webp';
     for(const tone of tones)tone.setAttribute('aria-pressed',tone===button);
     needsPaint=true;
     updateBloom();
@@ -308,9 +318,7 @@
       cancelAnimationFrame(frame);
       frame=0;prev=0;
     }
-    pause.classList.toggle('still',paused);
-    pause.title=paused?'Включить анимацию':'Остановить анимацию';
-    pause.setAttribute('aria-label',pause.title);
+    pauseLabel();
     updateBloom();
   };
   function aim(e){
@@ -337,8 +345,8 @@
     const area=intro.getBoundingClientRect(), sr=service.getBoundingClientRect();
     const height=hero.offsetHeight;
     const distance=Math.max(0,-area.top);
-    const stageTop=stage.getBoundingClientRect().top;
-    const shots=[...portraits,space,echo].map(im=>im.parentElement.getBoundingClientRect());
+    const stageTop=small?0:stage.getBoundingClientRect().top;
+    const shots=small?[]:[...portraits,space,echo].map(im=>im.parentElement.getBoundingClientRect());
     const nailTop=prices.nails.getBoundingClientRect().top;
     const priceArea=priceSection.getBoundingClientRect();
     // Keep the right edge clear wherever the floating button would cover a price.
@@ -349,6 +357,12 @@
       if(i===Number(nailSection))link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
+    if(small){
+      const box=art.getBoundingClientRect();
+      visible=box.bottom>0&&box.top<vh;
+      updateBloom();
+      return;
+    }
     const wasVisible=visible;
     visible=sr.top>0&&area.top<vh&&(!still||area.top+height>0);
     if(visible||wasVisible||still){
@@ -389,6 +403,13 @@
       else image.style.transform='scale('+(1.21-.095*f)+') translateY('+((f-.5)*11)+'%)';
     });
   }
+  narrow.addEventListener('change',()=>{
+    for(const node of [art,copy,pair,space,echo,...openingControls,...serviceImages,...portraits])
+      node.removeAttribute('style');
+    curve=1;
+    positionSlides();
+    requestScroll();
+  });
   window.addEventListener('scroll',requestScroll,{passive:true});
   window.addEventListener('resize',()=>{sizeCanvas();requestScroll();});
   window.addEventListener('pageshow',requestScroll);
