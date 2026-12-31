@@ -237,13 +237,14 @@
   // One render loop, including palette transitions. It sleeps outside the visible opening.
   const canvas=$('#glass'),pause=$('#pause'),tones=all('[data-tone]');
   const lite=matchMedia('(pointer:coarse)').matches||innerWidth<800||navigator.connection?.saveData;
-  let renderer=null,failed=false,paused=!!lite,visible=false,frame=0,prev=0;
+  let renderer=null,failed=false,paused=false,visible=false,frame=0,prev=0;
   let t=0,turnX=0,turnY=0,wantX=0,wantY=0,palette=0,progress=0,needsPaint=true;
+  let mobileTarget=0, quality=1, slowFrames=0;
   const colors=window.PrismBloom?.palettes[0].slice()||[];
   const poster=$('.poster');
   function pauseLabel(){
     pause.classList.toggle('still',paused);
-    pause.title=paused?'Включить 3D':'Остановить анимацию';
+    pause.title=paused?'Продолжить анимацию':'Остановить анимацию';
     pause.setAttribute('aria-label',pause.title);
   }
   pauseLabel();
@@ -257,7 +258,7 @@
   function sizeCanvas(){
     if(!renderer)return;
     const scale=Math.min(devicePixelRatio,lite?1.18:1.45);
-    renderer.resize(Math.min(lite?460:1260,art.offsetWidth*scale));
+    renderer.resize(Math.min(lite?480:1260,art.offsetWidth*scale)*quality);
     needsPaint=true;
   }
   function paint(now){
@@ -270,8 +271,15 @@
         sizeCanvas();
       }catch(error){console.warn('Статичный режим',error);fallback();return;}
     }
-    if(!needsPaint&&prev&&now-prev<(lite?49:30)){
+    // Draw up to 30 fps during a swipe, 20 fps at rest on phones.
+    const scrolling=narrow.matches&&Math.abs(mobileTarget-progress)>.002;
+    const interval=lite?(scrolling?32:49):30;
+    if(!needsPaint&&prev&&now-prev<interval){
       frame=requestAnimationFrame(paint);return;
+    }
+    if(lite&&prev&&quality===1){
+      slowFrames=now-prev>72?slowFrames+1:Math.max(0,slowFrames-1);
+      if(slowFrames>=7){quality=.79;sizeCanvas();}
     }
     const dt=prev?clamp((now-prev)/1000,0,.08):.016;
     prev=now;
@@ -282,11 +290,14 @@
     }
     if(!paused){
       t+=dt;
+      // A reversible camera move, independent of idle time and touch velocity.
+      if(narrow.matches)progress+=scrolling?(mobileTarget-progress)*(1-Math.exp(-dt*24)):mobileTarget-progress;
       turnX+=(wantX-turnX)*(1-Math.exp(-dt*4.5));
       turnY+=(wantY-turnY)*(1-Math.exp(-dt*4.5));
     }
     const open=1-.77*Math.pow(1-clamp(t/1.65),3);
-    renderer.draw(t,open,progress,turnX,turnY,colors);
+    const orbit=narrow.matches?progress:0;
+    renderer.draw(t,open,progress,turnX+.94*orbit,turnY+.38*Math.sin(orbit*Math.PI),colors);
     art.classList.add('live');
     needsPaint=false;
     if(!paused)frame=requestAnimationFrame(paint);
@@ -322,7 +333,7 @@
     updateBloom();
   };
   function aim(e){
-    if(reduced.matches||paused||!visible)return;
+    if(reduced.matches||paused||!visible||e.pointerType==='touch')return;
     const rect=art.getBoundingClientRect();
     wantX=clamp((e.clientX-rect.left)/rect.width*2-1,-1,1);
     wantY=clamp((rect.top-e.clientY)/rect.height*2+1,-1,1);
@@ -359,7 +370,10 @@
     });
     if(small){
       const box=art.getBoundingClientRect();
-      visible=box.bottom>0&&box.top<vh;
+      const wasOnScreen=visible;
+      visible=box.bottom>nav.offsetHeight&&box.top<vh;
+      mobileTarget=still?0:clamp(distance/Math.max(1,box.height*.72));
+      if(!wasOnScreen&&!paused)progress=mobileTarget;
       updateBloom();
       return;
     }

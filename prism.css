@@ -508,8 +508,8 @@ dialog[open]{animation:arrive .45s var(--ease)}
   .hero-actions .line-link{border:1px solid #6b263459;border-radius:40px}
   .art-tools{grid-row:3;justify-self:start;height:46px;margin-left:-6px}
   .art-tools button{width:44px;height:44px}
-  #pause:after{content:"3D";font-size:13px;font-weight:750}
-  #pause{width:65px;display:flex;align-items:center;justify-content:center;gap:5px}
+
+  #pause{width:44px;display:flex;align-items:center;justify-content:center;gap:5px}
   #pause[hidden]{display:none}
   .chat-fab{height:46px;width:46px;bottom:max(12px,env(safe-area-inset-bottom));backdrop-filter:none}
   #services{margin:0}
