@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0ea">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file: data:; script-src 'self' file:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Beauty//Studio — волосы и маникюр на Вавиловской</title>
+  <link rel="icon" type="image/svg+xml" href="assets/rosette.svg">
+  <link rel="stylesheet" href="prism.css?v=6">
+  <script defer src="mirror.js"></script>
+  <script defer src="prism.js?v=6"></script>
+  <script defer src="route-film.js?v=5"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12H20M12.5 4.5l7.5 7.5-7.5 7.5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M5.8 5.5h12.7v12.7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M3 5c0-1.1 1-2 2-2h3l2.1 5-2.5 2.6a16 16 0 0 0 5.8 5.8L16 14l5 2v3c0 1.1-1 2-2 2C11 21 3 13 3 5Z"/></symbol>
+    <symbol id="talk" viewBox="0 0 24 24"><path d="M5 18.1A9.2 9.2 0 0 1 2.5 12c0-5 4.2-9 9.5-9s9.5 4 9.5 9-4.2 9-9.5 9c-1.3 0-2.6-.2-3.8-.7L3 21.5Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 20h6v-6M14 4h6v6M4 14v6h6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header id="nav">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Beauty // Studio, на главную"><img src="assets/rosette.svg" width="38" height="38" alt="">Beauty<span>//</span>Studio</a>
+      <nav id="links" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#masters">Мастера</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a>
+        <a class="menu-extra" href="#studio">Студия</a>
+        <a class="menu-extra" href="tel:+79253032343">+7 (925) 303-23-43</a>
+      </nav>
+      <div class="bar-end">
+        <a class="phone" href="tel:+79253032343"><svg class="ico"><use href="#phone"/></svg>+7 (925) 303-23-43</a>
+        <a class="pill dark" id="stickyCta" href="#book" data-book>Записаться<svg class="ico"><use href="#out"/></svg></a>
+        <button type="button" id="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="prologue" id="top">
+      <section class="landing" aria-labelledby="name">
+        <div class="hero">
+          <div class="weather"></div>
+          <div class="sculpture" aria-hidden="true">
+            <div class="glow"></div>
+            <img class="poster" src="assets/photo7.jpg" alt="" fetchpriority="high">
+            <canvas id="glass"></canvas>
+            <i class="ray"></i><i class="ray"></i>
+          </div>
+          <div class="hero-copy">
+            <a class="location" href="#contacts"><svg class="ico"><use href="#pin"/></svg>Москва, м. Вавиловская</a>
+            <h1 id="name"><img src="assets/wordmark.svg" alt="Beauty // Studio" width="555" height="257"></h1>
+            <p>Студия волос и маникюра</p>
+            <div class="hero-actions">
+              <a class="pill dark" data-book href="#book">Записаться<svg class="ico"><use href="#out"/></svg></a>
+              <a class="line-link" href="#prices">Услуги и цены<svg class="ico down"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+          <a class="explore" href="#services"><span><svg class="ico down"><use href="#arrow"/></svg></span>Листайте вниз</a>
+          <div class="art-tools" role="group" aria-label="Работы в зеркале">
+            <button aria-label="Окрашивание Татьяны" title="Окрашивание Татьяны" data-look="0" aria-pressed="true"><img src="assets/photo7.jpg" alt=""></button>
+            <button aria-label="Маникюр Инны" title="Маникюр Инны" data-look="1" aria-pressed="false"><img src="assets/work2.jpg" alt=""></button>
+            <button aria-label="Причёска Татьяны" title="Причёска Татьяны" data-look="2" aria-pressed="false"><img src="assets/photo2.jpg" alt=""></button>
+            <button id="pause" aria-label="Остановить анимацию" title="Остановить анимацию"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12"/><path d="M7 5v14l11-7Z"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" aria-label="Услуги">
+        <div class="pair">
+          <article class="service">
+            <img src="assets/photo3.jpg" loading="lazy" alt="Сложное окрашивание, Татьяна">
+            <div>
+              <h2>Волосы</h2>
+              <p>Стрижки, окрашивание, сложные техники, укладки и уход Lebel</p>
+              <div class="actions">
+                <a href="#book" data-book="hair" class="pill light">Записаться<svg class="ico"><use href="#out"/></svg></a>
+                <a class="line-link" href="#prices-hair">Цены</a>
+                <a class="line-link" href="#works" data-gallery="hair">Работы</a>
+              </div>
+            </div>
+          </article>
+          <article class="service">
+            <img src="assets/work2.jpg" loading="lazy" alt="Нюдовое покрытие, Инна">
+            <div>
+              <h2>Маникюр</h2>
+              <p>Маникюр, педикюр, покрытие, наращивание и дизайн</p>
+              <div class="actions">
+                <a href="#book" data-book="nails" class="pill light">Записаться<svg class="ico"><use href="#out"/></svg></a>
+                <a class="line-link" href="#prices-nails">Цены</a>
+                <a class="line-link" href="#works" data-gallery="nails">Работы</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section id="works" class="block" aria-labelledby="portfolio-heading">
+      <div class="gallery-head">
+        <h2 id="portfolio-heading">Работы</h2>
+        <div class="filters" role="group" aria-label="Показать работы">
+          <button data-filter="all" aria-pressed="true">Все</button><button data-filter="hair" aria-pressed="false">Волосы</button><button data-filter="nails" aria-pressed="false">Маникюр</button>
+        </div>
+      </div>
+      <div class="stage" tabindex="0" aria-label="Галерея работ, листайте стрелками" aria-roledescription="карусель" role="region">
+        <a data-type="hair" href="assets/photo7.jpg" data-caption="Окрашивание · Татьяна"><img src="assets/photo7.jpg" alt="Окрашивание, Татьяна" loading="lazy"></a>
+        <a data-type="nails" href="assets/work2.jpg" data-caption="Маникюр · Инна"><img src="assets/work2.jpg" alt="Маникюр с нюдовым покрытием, Инна" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo1.webp" data-caption="Светлые волны"><img src="assets/photo1.webp" alt="Портрет, светлые волны" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo4.jpg" data-caption="В работе · Татьяна"><img src="assets/photo4.jpg" alt="Татьяна за работой в студии" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo8.jpg" data-caption="Укладка · Татьяна"><img src="assets/photo8.jpg" alt="Укладка, Татьяна" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo5.jpg" data-caption="Окрашивание · Татьяна"><img src="assets/photo5.jpg" alt="Окрашивание, Татьяна" loading="lazy"></a>
+        <a data-type="nails" href="assets/work1.jpg" data-caption="Покрытие · Инна"><img src="assets/work1.jpg" alt="Покрытие гель-лаком, процесс" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo3.jpg" data-caption="Сложное окрашивание · Татьяна"><img src="assets/photo3.jpg" loading="lazy" alt="Сложное окрашивание, Татьяна" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo6.jpg" data-caption="Стрижка · Татьяна"><img src="assets/photo6.jpg" alt="Стрижка, Татьяна" loading="lazy"></a>
+        <a data-type="hair" href="assets/photo2.jpg" data-caption="Стрижка · Татьяна"><img src="assets/photo2.jpg" alt="Стрижка и укладка, Татьяна" loading="lazy"></a>
+      </div>
+      <div class="controls">
+        <button class="round prev" aria-label="Предыдущая работа"><svg class="ico left"><use href="#arrow"/></svg></button>
+        <div aria-live="polite"><span class="caption"></span><span class="counter"></span></div>
+        <button class="round next" aria-label="Следующая работа"><svg class="ico"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section id="masters" class="block inset">
+      <h2>Мастера</h2>
+      <div class="duo">
+        <article>
+          <div class="portrait"><img src="assets/tatiana.jpg" alt="Татьяна за работой" loading="lazy" width="853" height="1280"></div>
+          <h3>Татьяна</h3>
+          <p class="job">Парикмахер-стилист · колорист</p>
+          <p>Более 20 лет профессионального опыта. Стрижки, окрашивания и укладки любой сложности. Бережное отношение к качеству волос. Профессиональные материалы и индивидуальный подход к каждому клиенту.</p>
+          <a href="#book" data-book="hair" class="line-link">Записаться к Татьяне<svg class="ico"><use href="#out"/></svg></a>
+        </article>
+        <article>
+          <div class="portrait"><img src="assets/inna.jpg" alt="Инна, мастер маникюра" loading="lazy" width="832" height="1248"></div>
+          <h3>Инна</h3>
+          <p class="job">Мастер маникюра и педикюра</p>
+          <p>12 лет опыта, работала в Nail Sunny, Face Class и Mone. Комбинированный, аппаратный и японский маникюр; аппаратный, smart- и spa-педикюр. Выравнивание, архитектура и покрытие под кутикулу, наращивание.</p>
+          <a href="#book" data-book="nails" class="line-link">Записаться к Инне<svg class="ico"><use href="#out"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section id="prices" class="block inset">
+      <div class="price-intro">
+        <h2>Цены</h2>
+        <p>Итоговая стоимость может измениться после консультации, например при сложном окрашивании или восстановлении.</p>
+        <nav class="switch" aria-label="Направление">
+          <a href="#prices-hair">Волосы</a><a href="#prices-nails">Ногти</a>
+        </nav>
+        <button class="line-link" data-chat>Помочь выбрать<svg class="ico"><use href="#talk"/></svg></button>
+      </div>
+      <div class="lists">
+        <details class="price-group" id="prices-hair" open>
+          <summary><span class="display">Волосы</span><span class="price-group__meta">Татьяна</span></summary>
+
+          <h4 class="price-cat">Стрижки</h4>
+          <ul class="price-list">
+            <li><span>Стрижка женская, короткие и средние волосы</span><small>~60 мин</small><b>4 000 ₽</b></li>
+            <li><span>Стрижка женская, длинные волосы</span><small>~60 мин</small><b>4 500 ₽</b></li>
+            <li><span>Стрижка одним срезом</span><small>~30 мин</small><b>2 500 ₽</b></li>
+            <li><span>Стрижка чёлки</span><small>~15 мин</small><b>1 000 ₽</b></li>
+            <li><span>Стрижка детская, до 12 лет</span><small>~40 мин</small><b>2 500 ₽</b></li>
+            <li><span>Стрижка мужская</span><small>~45 мин</small><b>3 500 ₽</b></li>
+            <li><span>Стрижка машинкой</span><small>~30 мин</small><b>2 500 ₽</b></li>
+            <li><span>Оформление бороды</span><small>~20 мин</small><b>1 500 ₽</b></li>
+            <li><span>Окантовка</span><small>~15 мин</small><b>1 300 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Укладки</h4>
+          <ul class="price-list">
+            <li><span>Повседневная, до плеч</span><small>~40 мин</small><b>2 500 ₽</b></li>
+            <li><span>Повседневная, ниже плеч</span><small>~50 мин</small><b>2 800 ₽</b></li>
+            <li><span>Коктейльная, до плеч</span><small>~60 мин</small><b>3 500 ₽</b></li>
+            <li><span>Коктейльная, ниже плеч</span><small>~75 мин</small><b>3 800 ₽</b></li>
+            <li><span>Сушка феном</span><small>~20 мин</small><b>1 500 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat" id="coloring">Окрашивающие техники</h4>
+          <ul class="price-list">
+            <li><span>Окрашивающая техника, короткие волосы</span><small>от 3 ч</small><b>от 12 000 ₽</b></li>
+            <li><span>Окрашивающая техника, средние волосы</span><small>от 4 ч</small><b>от 14 000 ₽</b></li>
+            <li><span>Окрашивающая техника, длинные волосы</span><small>от 5 ч</small><b>от 16 000 ₽</b></li>
+            <li><span>Контуринг</span><small>~90 мин</small><b>8 000 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Окрашивание в один тон</h4>
+          <ul class="price-list">
+            <li><span>Окрашивание корней, до 2 см</span><small>~2 ч</small><b>6 000 ₽</b></li>
+            <li><span>В один тон, короткие волосы</span><small>~2 ч</small><b>7 000 ₽</b></li>
+            <li><span>В один тон, средние волосы (до плеч)</span><small>~2 ч 15 мин</small><b>8 000 ₽</b></li>
+            <li><span>В один тон, длинные волосы (до лопаток)</span><small>~2 ч 30 мин</small><b>9 000 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Уход Lebel «Абсолютное счастье для волос» + сушка феном</h4>
+          <ul class="price-list">
+            <li><span>Короткие волосы</span><small>~1 ч 30 мин</small><b>4 000 ₽</b></li>
+            <li><span>Средние волосы</span><small>~1 ч 30 мин</small><b>5 500 ₽</b></li>
+            <li><span>Длинные волосы</span><small>~1 ч 30 мин</small><b>7 000 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Уход Lebel «Абсолютное счастье для волос» + укладка на брашинг</h4>
+          <ul class="price-list">
+            <li><span>Короткие волосы</span><small>~1 ч 30 мин</small><b>6 000 ₽</b></li>
+            <li><span>Средние волосы</span><small>~1 ч 30 мин</small><b>7 500 ₽</b></li>
+            <li><span>Длинные волосы</span><small>~1 ч 30 мин</small><b>9 000 ₽</b></li>
+          </ul>
+          <p class="price-note">Профессиональный уход Lebel. В стоимость укладки входит оформление на брашинг с профессиональными стайлинговыми средствами.</p>
+
+          <h4 class="price-cat">Дополнительно</h4>
+          <ul class="price-list">
+            <li><span>Тонирование</span><small>~90 мин</small><b>от 3 000 ₽</b></li>
+            <li><span>Дополнительная порция красителя</span><b>1 000–2 000 ₽</b></li>
+            <li><span>Маска для волос</span><b>1 000 ₽</b></li>
+            <li><span>Экспресс-уход: увлажнение, питание и блеск</span><small>~60 мин</small><b>1 500 ₽</b></li>
+            <li><span>Работа с наращёнными волосами</span><b>+3 000 ₽</b></li>
+          </ul>
+        </details>
+
+        <details class="price-group" id="prices-nails">
+          <summary><span class="display">Ногти</span><span class="price-group__meta">Инна</span></summary>
+          <h4 class="price-cat">Руки</h4>
+          <ul class="price-list">
+            <li><span>Снятие гель-лака + маникюр + выравнивание + покрытие гель-лаком</span><small>~2 ч</small><b>4 500 ₽</b></li>
+            <li><span>Снятие геля + маникюр + укрепление гелем + покрытие гель-лаком</span><small>~3 ч</small><b>5 600 ₽</b></li>
+            <li><span>Маникюр женский (классика, комбинированный, аппарат)</span><small>~1 ч</small><b>2 000 ₽</b></li>
+            <li><span>Spa-уход для рук</span><small>~30 мин</small><b>1 000 ₽</b></li>
+            <li><span>Японский маникюр</span><small>~30 мин</small><b>1 000 ₽</b></li>
+            <li><span>Маникюр мужской (классика, комбинированный, аппарат)</span><small>~1 ч</small><b>2 500 ₽</b></li>
+            <li><span>Ремонт ногтя (акрил/гель)</span><small>~30 мин</small><b>600 ₽</b></li>
+            <li><span>Ремонт натурального ногтя</span><small>~15 мин</small><b>400 ₽</b></li>
+            <li><span>Шлифовка/полировка ногтей</span><small>~15 мин</small><b>600 ₽</b></li>
+            <li><span>Массаж рук по smart-свече</span><small>~20 мин</small><b>1 000 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Ноги</h4>
+          <ul class="price-list">
+            <li><span>Снятие гель-лака + smart-педикюр + покрытие гель-лаком</span><small>~2 ч</small><b>5 000 ₽</b></li>
+            <li><span>Smart-педикюр женский</span><small>~1 ч 15 мин</small><b>3 400 ₽</b></li>
+            <li><span>Экспресс-педикюр женский (обработка стоп или пальцев)</span><small>~45 мин</small><b>1 500 ₽</b></li>
+            <li><span>Smart-педикюр мужской</span><small>~1 ч 15 мин</small><b>3 800 ₽</b></li>
+            <li><span>Экспресс-педикюр мужской (обработка стоп или пальцев)</span><small>~1 ч</small><b>2 000 ₽</b></li>
+            <li><span>Придание формы ногтям</span><small>~30 мин</small><b>400 ₽</b></li>
+            <li><span>Удаление вросшего ногтя</span><small>~30 мин</small><b>1 000 ₽</b></li>
+            <li><span>Обработка мозоли</span><small>~30 мин</small><b>400 ₽</b></li>
+            <li><span>Массаж ног по smart-свече</span><small>~30 мин</small><b>1 000 ₽</b></li>
+          </ul>
+
+          <h4 class="price-cat">Покрытие и дополнительные услуги</h4>
+          <ul class="price-list">
+            <li><span>Покрытие Luxio (гель-лак)</span><small>~1 ч</small><b>1 500 ₽</b></li>
+            <li><span>Укрепление, выравнивание ногтевого покрытия</span><small>~30 мин</small><b>500 ₽</b></li>
+            <li><span>Укрепление акриловой пудрой</span><small>~30 мин</small><b>400 ₽</b></li>
+            <li><span>Покрытие лаком</span><small>~30 мин</small><b>500 ₽</b></li>
+            <li><span>Покрытие лечебным лаком</span><small>~30 мин</small><b>700 ₽</b></li>
+            <li><span>Френч / омбре</span><small>~30 мин</small><b>700 ₽</b></li>
+            <li><span>Снятие гель-лака</span><small>~20 мин</small><b>500 ₽</b></li>
+            <li><span>Снятие геля</span><small>~30 мин</small><b>700 ₽</b></li>
+            <li><span>Наращивание в один тон</span><small>~3 ч</small><b>7 000 ₽</b></li>
+            <li><span>Наращивание френч</span><small>~3 ч 30 мин</small><b>7 700 ₽</b></li>
+            <li><span>Коррекция нарощенных ногтей</span><small>~2 ч 30 мин</small><b>6 500 ₽</b></li>
+            <li><span>Дизайн (втирка), один ноготь</span><small>~15 мин</small><b>от 100 ₽</b></li>
+          </ul>
+        </details>
+        <a class="pill dark" href="#book" data-book>Записаться<svg class="ico"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section id="studio" aria-labelledby="space">
+      <div class="interior">
+        <img src="assets/hero.webp" alt="Рабочее место в студии" loading="lazy">
+        <div><h2 id="space">Тихо, светло,<br>без спешки</h2><p>Небольшая студия, где мастер занят только вами.</p></div>
+      </div>
+      <div class="rooms">
+        <img src="assets/interior-1.webp" alt="Маникюрный стол у окон" loading="lazy">
+        <img src="assets/interior-2.webp" alt="Рабочие места парикмахера и педикюрное кресло" loading="lazy">
+        <img src="assets/interior-3.webp" alt="Кресло парикмахера у зеркала" loading="lazy">
+        <img src="assets/interior-4.webp" alt="Зона мойки" loading="lazy">
+      </div>
+    </section>
+
+    <section id="contacts" class="block inset">
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          <p>Москва, ул. Архитектора Власова, д. 10<br><span>Вход через клинику «Абрикосик»</span></p>
+          <p>Вавиловская и Новые Черёмушки<br><span>14–16 минут пешком от метро</span></p>
+          <p>Пн–Вс с 10:00 до последнего клиента</p>
+          <div class="reach">
+            <a class="line-link" href="tel:+79253032343">+7 (925) 303-23-43<svg class="ico"><use href="#out"/></svg></a>
+            <a class="line-link" href="https://t.me/TanyaStylistBot" target="_blank" rel="noopener noreferrer">Telegram<svg class="ico"><use href="#out"/></svg></a>
+          </div>
+        </address>
+        <a class="line-link" href="#route">Как пройти<svg class="ico down"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="map">
+        <img src="assets/map.jpg" width="1200" height="900" alt="Схема проезда к дому 10 на улице Архитектора Власова" loading="lazy">
+        <img src="assets/entrance.webp" width="1448" height="1086" alt="Вход в клинику «Абрикосик»" loading="lazy">
+        <a class="line-link" href="https://yandex.ru/maps/?pt=37.54751%2C55.67697&amp;z=16&amp;l=map" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах<svg class="ico"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="route inset" id="route" aria-labelledby="route-title">
+        <div class="route__pin">
+          <div class="route__frame">
+            <div class="route__stage" aria-hidden="true"><canvas class="route__canvas"></canvas><small>© OpenStreetMap contributors</small></div>
+            <div class="route__text">
+              <div class="route__head">
+                <h2 id="route-title">Как пройти</h2>
+                <button class="link route__play" type="button">Смотреть маршрут</button>
+              </div>
+              <ol class="route__steps">
+              <li class="route__step" data-t0="0" data-t1="5.5"><span class="route__n">01<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">От метро — 14–16 минут пешком</span></button><p class="route__note">Вавиловская — около 16 минут, Новые Черёмушки — около 14.</p></div></li>
+              <li class="route__step" data-t0="5.5" data-t1="8.5"><span class="route__n">02<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Угол дома: ул. Архитектора Власова, 10</span></button><p class="route__note">Табличка с адресом — на углу.</p></div></li>
+              <li class="route__step" data-t0="8.5" data-t1="11"><span class="route__n">03<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Идите вдоль дома</span></button></div></li>
+              <li class="route__step" data-t0="11" data-t1="13"><span class="route__n">04<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Вход через клинику <em>«Абрикосик»</em></span></button><p class="route__note">Вывеска над козырьком.</p></div></li>
+              <li class="route__step" data-t0="13" data-t1="14.75"><span class="route__n">05<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Наверх по лестнице</span></button></div></li>
+              <li class="route__step" data-t0="14.75" data-t1="17.25"><span class="route__n">06<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Позвоните в домофон — вам откроют</span></button></div></li>
+              <li class="route__step" data-t0="17.25" data-t1="21"><span class="route__n">07<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Мимо ресепшена — налево</span></button></div></li>
+              <li class="route__step" data-t0="21" data-t1="26"><span class="route__n">08<span class="route__of"> / 08</span></span><div><button class="route__go" type="button"><span class="route__title">Вы <em>на месте</em></span></button><p class="route__note">Студия сразу за ресепшеном.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    <section id="book">
+      <img class="echo" src="assets/hero.webp" alt="" loading="lazy">
+      <div>
+        <h2>До встречи</h2>
+        <div class="actions">
+          <a href="#book" data-book class="pill dark">Записаться онлайн<svg class="ico"><use href="#out"/></svg></a>
+          <a class="line-link" href="https://t.me/TanyaStylistBot" target="_blank" rel="noopener noreferrer">Задать вопрос в Telegram<svg class="ico"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="inset"><a href="#top" class="brand"><img src="assets/rosette.svg" alt="" width="38" height="38">Beauty<span>//</span>Studio</a><span>Москва, ул. Архитектора Власова, 10</span><a href="#top" class="line-link">Наверх<svg class="ico up"><use href="#arrow"/></svg></a></footer>
+  <button class="chat-fab" data-chat aria-label="Помощник студии" aria-haspopup="dialog"><svg class="ico"><use href="#talk"/></svg></button>
+  <dialog id="viewer" aria-label="Просмотр работы">
+    <button class="round close" aria-label="Закрыть просмотр"><svg class="ico"><use href="#cross"/></svg></button>
+    <div class="view-image"><img alt=""></div>
+    <div class="controls">
+      <button class="round prev" aria-label="Предыдущая работа"><svg class="ico left"><use href="#arrow"/></svg></button>
+      <div aria-live="polite"><span class="caption"></span><span class="counter"></span></div>
+      <button class="round next" aria-label="Следующая работа"><svg class="ico"><use href="#arrow"/></svg></button>
+    </div>
+    <a class="pill light" href="#book" data-book>Записаться<svg class="ico"><use href="#out"/></svg></a>
+  </dialog>
+  <dialog id="booking" class="panel" aria-labelledby="booking-title">
+    <button class="round close" aria-label="Закрыть запись"><svg class="ico"><use href="#cross"/></svg></button>
+    <h2 id="booking-title">Запись</h2>
+    <p class="demo">Автономный просмотр. Заявки не отправляются.</p>
+    <div class="specialists">
+      <button data-person="hair"><img src="assets/tatiana.jpg" alt=""><span>Татьяна<small>Волосы</small></span></button>
+      <button data-person="nails"><img src="assets/inna.jpg" alt=""><span>Инна<small>Ногти</small></span></button>
+    </div>
+    <label for="choice">Услуга</label>
+    <select id="choice"></select>
+    <p id="quote" aria-live="polite"></p>
+    <button class="pill dark" data-page="https://dikidi.net/2154546" data-widget="https://dikidi.net/#widget=218426" disabled>Выбрать время в DIKIDI<svg class="ico"><use href="#out"/></svg></button>
+    <button class="line-link" data-chat>Помочь выбрать<svg class="ico"><use href="#talk"/></svg></button>
+  </dialog>
+  <dialog id="chat" class="panel" aria-labelledby="chat-title">
+    <button class="round close" aria-label="Закрыть чат"><svg class="ico"><use href="#cross"/></svg></button>
+    <h2 id="chat-title">Помощник студии</h2>
+    <p class="demo">Демонстрация чата. Сообщения отключены.</p>
+    <p class="bubble">Что вас интересует?</p>
+    <nav aria-label="Частые вопросы">
+      <a href="#prices-hair">Сколько стоит стрижка?</a>
+      <a href="#coloring">Хочу окрашивание</a>
+      <a href="#prices-nails">Маникюр с покрытием</a>
+      <a href="#contacts">Как найти студию?</a>
+    </nav>
+    <div class="fake-input">Спросите о цене или мастере<svg class="ico up"><use href="#arrow"/></svg></div>
+    <a class="line-link" href="#book" data-book>Записаться онлайн<svg class="ico"><use href="#out"/></svg></a>
+  </dialog>
+</body>
+</html>
